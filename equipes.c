@@ -27,12 +27,12 @@ int criarEquipe(struct campeonato *campeonato){
     do{
         printf("Insira a quantidade de integrantes:\n");
         scanf("%d", &aux.quantidadeIntegrantes);
-        if(aux.quantidadeIntegrantes > 10){
-            printf("Erro, a equipe contem mais membros do que o permitido\n\n");
+        if(aux.quantidadeIntegrantes > 7){
+            printf("Erro, a equipe nao pode conter mais de 7 membros\n\n");
         }else if(aux.quantidadeIntegrantes < 5){
             printf("Erro, a equipe deve conter pelo menos 5 membros\n\n");
         }
-    }while((aux.quantidadeIntegrantes > 10) || (aux.quantidadeIntegrantes < 5));
+    }while((aux.quantidadeIntegrantes > 7) || (aux.quantidadeIntegrantes < 5));
     for(int i = 0; i<aux.quantidadeIntegrantes; i++){
         printf("Insira o nome do %d jogador:\n", i+1);
         scanf(" %s", aux.integrantes[i]);

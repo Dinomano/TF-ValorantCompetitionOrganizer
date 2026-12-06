@@ -3,7 +3,7 @@
 struct equipe{
     char nome[50];
     int quantidadeIntegrantes;
-    char integrantes[10][50];
+    char integrantes[7][50]; //O time deve ter 5 integrantes titulares e no máximo 2 reservas, totalizando 7 integrantes.
     int pontos; //O time ganha 0 se perder, 1 se empatar e 3 se ganhar.
 };
 
@@ -14,7 +14,7 @@ struct jogo{
 };
 
 struct chaves{
-    char times[4][50];
+    struct equipe times[4]; //Cada chave tem 4 times
 };
 
 struct campeonato{

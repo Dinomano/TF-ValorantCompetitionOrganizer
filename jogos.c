@@ -30,6 +30,14 @@ void jogo(struct campeonato *campeonato, struct equipe time1, struct equipe time
     campeonato->quantidadeJogos--;
     strcpy(campeonato->jogos[jogoAtual].time1, time1.nome);
     strcpy(campeonato->jogos[jogoAtual].time2, time2.nome);
+    for(int i = 0; i < campeonato->quantidadeEquipes; i++){
+        if(strcmp(campeonato->equipes[i].nome, time1.nome) == 0){
+            campeonato->equipes[i] = time1;
+        }
+        if(strcmp(campeonato->equipes[i].nome, time2.nome) == 0){
+            campeonato->equipes[i] = time2;
+        }
+    }
 }
 
 void defineJogos(struct campeonato *campeonato){
@@ -59,6 +67,29 @@ void defineJogos(struct campeonato *campeonato){
 
 }
 
+int faseDeGrupos(struct campeonato *campeonato){
+        struct equipe time1, time2;
+        int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
+        for(int i = jogoAtual; i < campeonato->quantidadeChaves * 4; i++){
+            for(int j = 0; j < 3; j++){
+                time1 = campeonato->chaveamento[i%4].times[j];
+                for(int k = j+1; k < 4; k++){
+                    time2 = campeonato->chaveamento[i%4].times[k];
+                    jogo(campeonato, time1, time2);
+                    campeonato->chaveamento[i%4].times[j] = time1;
+                    campeonato->chaveamento[i%4].times[k] = time2;
+                    printf("Deseja continuar para o proximo jogo?\n1 - Sim\n2 - Nao\n");
+                    int aux;
+                    scanf("%d", &aux);
+                    if(aux != 1){
+                        return 1;
+                    }
+                }
+            }
+        }
+    return 0;
+}
+
 void simularCampeonato(struct campeonato *campeonato){
     if(campeonato == NULL){
         printf("Erro, campeonato nao foi carregado\n");
@@ -78,6 +109,12 @@ void simularCampeonato(struct campeonato *campeonato){
         }
         chaveamentoAutomatico(campeonato);
     }
-    if (campeonato->fase == 1){
+    if(campeonato->fase == 1){
+        if(faseDeGrupos(campeonato)){
+            return;
+        }
+    }
+    if(campeonato->fase == 2){
+
     }
 }

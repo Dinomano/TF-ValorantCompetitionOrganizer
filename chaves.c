@@ -8,7 +8,7 @@
 int verificaChaveamento(struct campeonato *campeonato, char time[50]){
     for(int i = 0; i < campeonato->quantidadeChaves; i++){
         for(int j = 0; j < 4; j++){
-            if(strcmp(campeonato->chaveamento[i].times[j], time) == 0){
+            if(strcmp(campeonato->chaveamento[i].times[j].nome, time) == 0){
                 return 1;
             }
         }
@@ -28,7 +28,7 @@ void chaveamentoAleatorio(struct campeonato *campeonato){
             do{
                 aux = rand() % campeonato->quantidadeEquipes;     
             }while(verificaChaveamento(campeonato, campeonato->equipes[aux].nome));
-            strcpy(campeonato->chaveamento[i].times[j], campeonato->equipes[aux].nome);
+            campeonato->chaveamento[i].times[j] = campeonato->equipes[aux];
         }
     }
 }
@@ -51,7 +51,12 @@ void chaveamentoManual(struct campeonato *campeonato){
                     printf("Erro, time nao encontrado ou ja esta em outro grupo\n");
                 }
             }while(aux);
-            strcpy(campeonato->chaveamento[i].times[j], time);
+            for(int k = 0; k < campeonato->quantidadeEquipes; k++){
+                if(strcmp(campeonato->equipes[k].nome, time) == 0){
+                    campeonato->chaveamento[i].times[j] = campeonato->equipes[k];
+                    break;
+                }
+            }
         }
     }
 }
@@ -69,7 +74,7 @@ void mostrarChaves(struct campeonato *campeonato){
     for(int i = 0; i < campeonato->quantidadeChaves; i++){
         printf("Grupo %d:\n", i+1);
         for(int j = 0; j < 4; j++){
-            printf("%s\n", campeonato->chaveamento[i].times[j]);
+            printf("%s\n", campeonato->chaveamento[i].times[j].nome);
         }
     }
 }
