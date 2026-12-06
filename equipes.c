@@ -82,3 +82,12 @@ int apagarEquipe(struct campeonato *campeonato){
     campeonato->quantidadeEquipes--;
     return 0;
 }
+
+int verificaEquipe(struct campeonato *campeonato, char time[50]){
+    for(int i = 0; i < campeonato->quantidadeEquipes; i++){
+        if(strcmp(campeonato->equipes[i].nome, time) == 0){
+            return 0;
+        }
+    }
+    return 1;
+}

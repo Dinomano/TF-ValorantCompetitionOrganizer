@@ -13,9 +13,15 @@ struct jogo{
     int resultado; // 0 se empate, 1 time 1 ganhou e 2 time 2 ganhou
 };
 
+struct chaves{
+    char times[4][50];
+};
+
 struct campeonato{
     struct equipe equipes[32];
     struct jogo jogos[63];
+    struct chaves chaveamento[8];
+    int quantidadeChaves; // 1, 2, 4 ou 8
     int quantidadeEquipes; // 4, 8, 16 ou 32
     int quantidadeJogos; //quantidade de jogos a serem jogados
     int totalJogos; //quantidade de jogos total
