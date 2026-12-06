@@ -78,6 +78,7 @@ int faseDeGrupos(struct campeonato *campeonato){
                     jogo(campeonato, time1, time2);
                     campeonato->chaveamento[i%4].times[j] = time1;
                     campeonato->chaveamento[i%4].times[k] = time2;
+                    organizarEquipes(campeonato);
                     printf("Deseja continuar para o proximo jogo?\n1 - Sim\n2 - Nao\n");
                     int aux;
                     scanf("%d", &aux);
@@ -87,6 +88,12 @@ int faseDeGrupos(struct campeonato *campeonato){
                 }
             }
         }
+    return 0;
+}
+
+int mataMata(struct campeonato *campeonato){
+    struct equipe time1, time2;
+    int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
     return 0;
 }
 
@@ -107,14 +114,33 @@ void simularCampeonato(struct campeonato *campeonato){
         if(aux != 1){
             return;
         }
-        chaveamentoAutomatico(campeonato);
+        chaveamentoAleatorio(campeonato);
     }
     if(campeonato->fase == 1){
+        printf("Fase de grupos iniciada\n");
         if(faseDeGrupos(campeonato)){
+            return;
+        }
+        printf("Fase de grupos finalizada\nDeseja continuar para a fase de mata-mata?\n1 - Sim\n2 - Nao\n");
+        int aux;
+        scanf("%d", &aux);
+        if(aux != 1){
             return;
         }
     }
     if(campeonato->fase == 2){
-
+        printf("Fase de mata-mata iniciada\n");
+        if(mataMata(campeonato)){
+            return;
+        }
+        printf("Fase de mata-mata finalizada\nPlacar final:\n");
+        for(int i = campeonato->quantidadeEquipes - 1; i >= campeonato->quantidadeEquipes/2; i--){
+            printf("%d - %s\n", campeonato->quantidadeEquipes - i, campeonato->equipes[i].nome);
+        }
+        return;
+    }
+    if(campeonato->fase == 3){
+        printf("Campeonato finalizado\n");
+        return;
     }
 }

@@ -61,6 +61,23 @@ void chaveamentoManual(struct campeonato *campeonato){
     }
 }
 
+void chaveamentoMataMata(struct campeonato *campeonato){
+    int aux;
+    printf("Atencao!\nQualquer grupo previamente criado sera apagado e substituido\nDeseja continuar?\n1 - Sim\n2 - Nao\n");
+    scanf("%d", &aux);
+    if(aux != 1){
+        return;
+    }
+    for(int i = 0; i < campeonato->quantidadeChaves; i++){
+        for(int j = 0; j < 4; j++){
+            do{
+                aux = rand() % campeonato->quantidadeEquipes;     
+            }while(verificaChaveamento(campeonato, campeonato->equipes[aux].nome));
+            campeonato->chaveamento[i].times[j] = campeonato->equipes[aux];
+        }
+    }
+}
+
 void mostrarChaves(struct campeonato *campeonato){
     if(campeonato == NULL){
         printf("Erro, campeonato nao foi carregado\n");

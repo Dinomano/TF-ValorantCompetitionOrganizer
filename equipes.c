@@ -42,6 +42,19 @@ int criarEquipe(struct campeonato *campeonato){
     return 0;
 }
 
+void organizarEquipes(struct campeonato *campeonato){
+    struct equipe aux;
+    for(int i = 0; i<campeonato->quantidadeEquipes; i++){
+        for(int j = i+1; j<campeonato->quantidadeEquipes; j++){
+            if(campeonato->equipes[i].pontos < campeonato->equipes[j].pontos){
+                aux = campeonato->equipes[i];
+                campeonato->equipes[i] = campeonato->equipes[j];
+                campeonato->equipes[j] = aux;
+            }
+        }
+    }
+}
+
 void mostrarEquipes(struct campeonato *campeonato){
     if(campeonato == NULL){
         printf("Erro, campeonato nao foi carregado\n");
@@ -53,7 +66,7 @@ void mostrarEquipes(struct campeonato *campeonato){
     }
     printf("Equipes:\n");
     for(int i = 0; i<campeonato->quantidadeEquipes; i++){
-        printf("Equipe %d - %s\n", i+1, campeonato->equipes[i].nome);
+        printf("%d lugar - %s\n", i+1, campeonato->equipes[i].nome);
     }
 }
 
