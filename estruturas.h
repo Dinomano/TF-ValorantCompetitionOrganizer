@@ -19,7 +19,7 @@ struct chaves{
 
 struct campeonato{
     struct equipe equipes[32];
-    struct jogo jogos[63];
+    struct jogo jogos[64];
     struct chaves chaveamento[8];
     int quantidadeChaves; // 1, 2, 4 ou 8
     int quantidadeEquipes; // 4, 8, 16 ou 32
