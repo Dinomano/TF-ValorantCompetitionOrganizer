@@ -79,7 +79,7 @@ int apagarEquipe(struct campeonato *campeonato){
         printf("Erro, nao ha equipes cadastradas\n");
         return 1;
     }
-    char equipe[100];
+    char equipe[50];
     printf("Insira o nome da equipe que deseja apagar:\n");
     scanf(" %s", equipe);
     for(int i = 0; i<campeonato->quantidadeEquipes; i++){
@@ -94,6 +94,80 @@ int apagarEquipe(struct campeonato *campeonato){
 
     campeonato->quantidadeEquipes--;
     return 0;
+}
+
+void editarEquipe(struct campeonato *campeonato){
+     if(campeonato == NULL){
+        printf("Erro, campeonato nao foi carregado\n");
+        return 1;
+    }
+    if(campeonato->quantidadeEquipes == 0){
+        printf("Erro, nao ha equipes cadastradas\n");
+        return 1;
+    }
+    char equipe[50], novoNome[50], nomeAntigo[50];
+    int opcao;
+    int aux;
+    printf("Insira o nome da equipe que deseja editar:\n");
+    scanf(" %s", equipe);
+    for(int i = 0; i<campeonato->quantidadeEquipes; i++){
+        if(strcmp(equipe, campeonato->equipes[i].nome) == 0){
+            printf("%s:\n", campeonato->equipes[i].nome);
+            for(int j = 0; j < campeonato->equipes[i].quantidadeIntegrantes; j++){
+                printf("%d - %s\n", j+1, campeonato->equipes[i].integrantes[j]);
+            }
+            printf("O que deseja editar?\n0 - nome da equipe\n(1 - 10) - Nome de integrante\n11 - quantidade de integrantes\n");
+            scanf("%d", &opcao);
+            switch (opcao){
+            case 0:
+                do{
+                    printf("insira o novo nome da equipe:\n");
+                    scanf(" %s", novoNome);
+                    if(strcmp(novoNome, campeonato->equipes[i].nome) == 0){
+                        printf("Erro, o nome inserido não pode ser o mesmo\n");
+                        break;
+                    }
+                    aux = verificaEquipe(campeonato, novoNome);
+                    strcpy(nomeAntigo, campeonato->equipes[i].nome);
+                    strcpy(campeonato->equipes[i].nome, novoNome);
+                    if(aux == 0 && strcmp(novoNome,campeonato->equipes[i].nome) != 0){
+                        printf("Erro, o nome inserido pertence a outra equipe\n");
+                        strcpy(campeonato->equipes[i].nome, nomeAntigo);
+                        do{
+                            printf("Deseja tentar novamente?\n0 - sim\t1 - nao\n");
+                            scanf("%d", &aux);
+                        }while(aux != 1 || aux != 0);
+                    }
+                }while(aux == 0);
+                break;
+            case 11:
+                if(campeonato->equipes[i].quantidadeIntegrantes < 10){
+                    campeonato->equipes[i].quantidadeIntegrantes++;
+                    int indice = campeonato->equipes[i].quantidadeIntegrantes -1;
+                    printf("insira o nome do novo jogador:\n");
+                    scanf(" %s", campeonato->equipes[i].integrantes[indice]);
+                }else{
+                    printf("Erro, a equipe esta cheia\n");
+                    break;
+                }
+                break;
+            default:
+                if(opcao <= 10 && opcao >= 1){
+                    if(opcao <= campeonato->equipes[i].quantidadeIntegrantes){
+                        printf("Insira o novo nomedo jogador:\n");
+                        scanf(campeonato->equipes[i].integrantes[opcao-1]);
+                    }else{
+                        printf("Erro, o jogador que você inseiru não existe\n");
+                        break;
+                    }
+                }else{
+                    printf("Erro, opcao invalida\n");
+                    break;
+                }
+            }
+            break;
+        }
+    }
 }
 
 int verificaEquipe(struct campeonato *campeonato, char time[50]){

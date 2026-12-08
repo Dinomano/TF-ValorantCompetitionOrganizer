@@ -8,7 +8,7 @@ struct campeonato* criar(){
     printf("Insira o nome do arquivo:\n");
     scanf(" %s", nomeSave);
     strcat(nomeSave, ".bin");
-    save = fopen(nomeSave, "wb");
+    save = fopen(nomeSave, "wb+");
     if(save == NULL){
         printf("Erro ao criar o arquivo.");
         return NULL;
