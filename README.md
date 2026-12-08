@@ -18,9 +18,10 @@ IA's utilizadas:
 Para usar, é necessário ter um compilador de código c, como o [MinGW](https://sourceforge.net/projects/mingw/), e um programa para executar o código, como o [VSCode](https://code.visualstudio.com/).  
 1. Baixe todos os arquivos e adicione-os ao programa (exceto o README.md, pois não é necessário para o código);
 2. Compile e execute o código;
-3. Pronto! O programa já está pronto para uso!  
+3. Pronto! O programa já está pronto para uso!
+   
 **IMPORTANTE**  
-Certifique-se que os arquivos tenham sido adicionados ao projeto
+Certifique-se que os arquivos tenham sido adicionados ao projeto.
 ## Features
 - Adicionar equipes;
 - Remover equipes;
