@@ -5,12 +5,9 @@
 ## Referências
 - [Documentação biblioteca stdio](https://cplusplus.com/reference/cstdio/)
 - [Documentação biblioteca stdlib](https://cplusplus.com/reference/cstdlib/)
--[Include guards](https://en.wikipedia.org/wiki/Include_guard)
-&nbsp;
-**Uso de IA:**
-&nbsp;
-As IA's foram utilizadas para tirar dúvidas e corrigir os códigos previamente formulados, além de facilitarem o processo de digitação.
-&nbsp;
+- [Include guards](https://en.wikipedia.org/wiki/Include_guard)  
+**Uso de IA:**  
+As IA's foram utilizadas para tirar dúvidas e corrigir os códigos previamente formulados, além de facilitarem o processo de digitação.  
 IA's utilizadas:
 - [ChatGPT](https://chatgpt.com/), uso principal para tirar dúvidas.
 - [Copilot](https://copilot.com/pt-br/) integrado ao VScode, utilizado para corrigir os códigos e autocompletar algumas linhas.
