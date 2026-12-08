@@ -21,7 +21,7 @@ Para usar, é necessário ter um compilador de código c, como o [MinGW](https:/
 3. Pronto! O programa já está pronto para uso!  
 **IMPORTANTE**  
 Certifique-se que os arquivos tenham sido adicionados ao projeto
-##Features
+## Features
 - Adicionar equipes;
 - Remover equipes;
 - Editar equipes;
