@@ -1,4 +1,4 @@
 # Trabalho Final - Valorant Competition Organizer
-##Integrantes:
--Germano Carlos Luckner
--Guilherme Neves César da Silva
+## Integrantes:
+- Germano Carlos Luckner
+- Guilherme Neves César da Silva
