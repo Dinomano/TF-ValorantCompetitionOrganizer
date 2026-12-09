@@ -73,12 +73,12 @@ void chaveamentoAleatorio(struct campeonato *campeonato){
 void chaveamentoManual(struct campeonato *campeonato){
     defineJogos(campeonato);
     char time[50];
+    int aux, aux2;
     if(campeonato->quantidadeEquipes != 2 && campeonato->quantidadeEquipes != 4 && campeonato->quantidadeEquipes != 8 && campeonato->quantidadeEquipes != 16 && campeonato->quantidadeEquipes != 32){
         printf("Erro, a quantidade de equipes nao e valida\nPor favor, adicione ou remova equipes para a quantidade antender a:\n 2, 4, 8, 16 ou 32\n");
         return;
     }
     printf("Atencao!\nQualquer grupo previamente criado sera apagado e substituido\nDeseja continuar?\n1 - Sim\n2 - Nao\n");
-    int aux;
     scanf("%d", &aux);
     if(aux != 1){
         return;
@@ -115,19 +115,27 @@ void chaveamentoManual(struct campeonato *campeonato){
         for(int i = 0; i < campeonato->quantidadeChaves; i++){
             for(int j = 0; j < 2; j++){
                 do{
-                    printf("Insira o nome do time %d do grupo %d:\n", j+1, i+1);
-                    scanf(" %s", time);
-                    aux = verificaEquipe(campeonato, time) + verificaChaveamento(campeonato, time);
-                    if(aux){
-                        printf("Erro, time nao encontrado ou ja esta em outro grupo\n");
+                    do{
+                        printf("Insira o nome do time %d do grupo %d:\n", j+1, i+1);
+                        scanf(" %s", time);
+                        aux = verificaEquipe(campeonato, time) + verificaChaveamento(campeonato, time);
+                        if(aux){
+                            printf("Erro, time nao encontrado ou ja esta em outro grupo\n");
+                        }
+                    }while(aux);
+                    for(int k = 0; k < campeonato->quantidadeEquipes; k++){
+                        if(strcmp(campeonato->equipes[k].nome, time) == 0){
+                            if(campeonato->equipes[k].pontos < campeonato->equipes[campeonato->quantidadeEquipes/2].pontos){
+                                printf("Erro, essa equipe nao passou para o mata-mata");
+                                aux2 = 1;
+                            }else{
+                                campeonato->chaveamento[i].times[j] = campeonato->equipes[k];
+                                aux2 = 0;
+                            }
+                            break;
+                        }
                     }
-                }while(aux);
-                for(int k = 0; k < campeonato->quantidadeEquipes; k++){
-                    if(strcmp(campeonato->equipes[k].nome, time) == 0){
-                        campeonato->chaveamento[i].times[j] = campeonato->equipes[k];
-                        break;
-                    }
-                }
+                }while(aux2);
             }
         }
     }

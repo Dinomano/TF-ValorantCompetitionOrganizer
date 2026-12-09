@@ -25,7 +25,7 @@ struct campeonato* ler(){
     strcat(nomeSave, ".bin");
     save = fopen(nomeSave, "rb");
     if(save == NULL){
-        printf("Erro, o arquivo nao existe ou nao foi encontrado.");
+        printf("Erro, o arquivo nao existe ou nao foi encontrado.\n");
         return NULL;
     }
     struct campeonato *campeonato = calloc(1, sizeof(struct campeonato));
@@ -37,5 +37,6 @@ struct campeonato* ler(){
 void salvar(struct campeonato *campeonato){
     save = fopen(nomeSave, "wb");
     fwrite(campeonato, sizeof(struct campeonato), 1, save);
+    free(campeonato);
     fclose(save);
 }

@@ -89,14 +89,18 @@ void defineJogos(struct campeonato *campeonato){
 int faseDeGrupos(struct campeonato *campeonato){
         struct equipe time1, time2;
         int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
-        for(int i = jogoAtual; i < campeonato->quantidadeChaves * 4; i++){
-            for(int j = 0; j < 3; j++){
-                time1 = campeonato->chaveamento[i%4].times[j];
-                for(int k = j+1; k < 4; k++){
-                    time2 = campeonato->chaveamento[i%4].times[k];
+        int i = 0, j = 0;
+        for(i; i < 3; i++){
+            for(j; j < 4; j++){
+                for(int k = jogoAtual % campeonato->quantidadeChaves; k < campeonato->quantidadeChaves; k++){ // para fazer um jogo de cada chave
+                    if(jogoAtual >= campeonato->quantidadeChaves*6){
+                        break;
+                    }
+                    time1 = campeonato->chaveamento[k].times[i];
+                    time2 = campeonato->chaveamento[k].times[j];
                     jogo(campeonato, time1, time2);
-                    campeonato->chaveamento[i%4].times[j] = time1;
-                    campeonato->chaveamento[i%4].times[k] = time2;
+                    campeonato->chaveamento[k].times[i] = time1;
+                    campeonato->chaveamento[k].times[j] = time2;
                     printf("Deseja continuar para o proximo jogo?\n1 - Sim\n2 - Nao\n");
                     int aux;
                     scanf("%d", &aux);
@@ -174,7 +178,7 @@ int mataMata(struct campeonato *campeonato){
             jogo(campeonato, time1, time2);
         }
     campeonato->fase = 3;
-    if(campeonato->quantidadeEquipes >= 4 && campeonato->quantidadeJogos > 0){
+    if(campeonato->quantidadeEquipes >= 4){
         jogo(campeonato, campeonato->equipes[2], campeonato->equipes[3]);//para definir o 3° e o 4° lugar
     }
     return 0;

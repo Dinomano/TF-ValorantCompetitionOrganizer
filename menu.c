@@ -19,7 +19,9 @@ void menu(){
         }
 
         if(esc==2){
-            campeonato = ler();
+            do{
+                campeonato = ler();
+            }while (campeonato == NULL);            
         }
     }while(esc != 1 && esc != 2);
     do{
@@ -83,7 +85,7 @@ void menu(){
             case 3:
                 do{
                     escValid = 1;
-                    printf("1 - criar chaveamento manualmente;\n2 - criar chaveamento automaticamente;\n3 - mostrar chaveamento;0\n0 - cancelar\n");
+                    printf("1 - criar chaveamento manualmente;\n2 - criar chaveamento automaticamente;\n3 - mostrar chaveamento;\n0 - cancelar\n");
                     scanf("%d", &esc);
                     switch(esc){
                         case 1:
