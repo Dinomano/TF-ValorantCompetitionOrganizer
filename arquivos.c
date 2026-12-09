@@ -5,6 +5,7 @@
 #include "estruturas.h"
 
 struct campeonato* criar(){
+    FILE *save;
     printf("Insira o nome do arquivo:\n");
     scanf(" %s", nomeSave);
     strcat(nomeSave, ".bin");
@@ -20,6 +21,7 @@ struct campeonato* criar(){
 }
 
 struct campeonato* ler(){
+    FILE *save;
     printf("Insira o nome do arquivo:\n");
     scanf(" %s", nomeSave);
     strcat(nomeSave, ".bin");
@@ -34,9 +36,22 @@ struct campeonato* ler(){
     return campeonato;
 }
 
-void salvar(struct campeonato *campeonato){
-    save = fopen(nomeSave, "wb");
+int salvar(struct campeonato *campeonato){
+    FILE *save;
+    int aux = 0;
+    for(int i = 0; i < 5; i++){
+        save = fopen(nomeSave, "wb");
+        if(save != NULL){
+            break;
+        }
+        aux++;
+    }
+    if(aux == 5){
+        printf("Erro ao salvar arquivo");
+        return 1;
+    }
     fwrite(campeonato, sizeof(struct campeonato), 1, save);
     free(campeonato);
     fclose(save);
+    return 0;
 }

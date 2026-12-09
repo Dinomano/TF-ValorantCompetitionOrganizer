@@ -162,7 +162,7 @@ void editarEquipe(struct campeonato *campeonato){
                 scanf(" %s", novoNome);
                 for(int j = 0; j < campeonato->equipes[i].quantidadeIntegrantes; j++){
                     if(strcmp(novoNome, campeonato->equipes[i].integrantes[j]) == 0){
-                        for(int k = j; k < campeonato->equipes[i].quantidadeIntegrantes; k++){
+                        for(int k = j; k < campeonato->equipes[i].quantidadeIntegrantes - 1; k++){
                             strcpy(campeonato->equipes[i].integrantes[k], campeonato->equipes[i].integrantes[k+1]);
                         }
                         campeonato->equipes[i].quantidadeIntegrantes--;
@@ -170,7 +170,7 @@ void editarEquipe(struct campeonato *campeonato){
                         break;
                     }
                 }
-                if(aux = 0){
+                if(aux == 0){
                     printf("Erro, jogador nao encontrado.\n");
                 }
                 break;

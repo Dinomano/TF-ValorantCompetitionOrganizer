@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "menu.h"
+#include "estruturas.h"
 #include "arquivos.h"
 #include "jogos.h"
 #include "equipes.h"
@@ -15,7 +16,19 @@ void menu(){
         scanf("%d",& esc);
 
         if(esc==1){
-            campeonato = criar();
+            do{
+                campeonato = criar();
+                if(campeonato == NULL){
+                    printf("Erro ao criar arquivo, deseja tentar novamente?\n1 - sim\n 2 - nao\n");
+                    scanf("%d", &esc);
+                    if(esc != 1 && esc != 0){
+                        printf("Opcao invalida!");
+                    }
+                    if(esc == 2){
+                        return;
+                    }
+                }
+            }while(campeonato == NULL && esc == 1);
         }
 
         if(esc==2){
@@ -114,11 +127,13 @@ void menu(){
                 break;
             case 0:
                 printf("Encerrando sistema...\n");
+                if(salvar(campeonato)){
+                    esc = -1;
+                }
                 break;
             default:
                 printf("Erro! Opcao invalida\n");
         }
     }while(esc != 0);
-    salvar(campeonato);
     printf("Sistema finalizado e salvo com sucesso!");
 }
