@@ -39,6 +39,7 @@ int criarEquipe(struct campeonato *campeonato){
     }
     aux.pontos = 0;
     campeonato->equipes[campeonato->quantidadeEquipes - 1] = aux;
+    campeonato->quantidadeChaves = 0;
     return 0;
 }
 
@@ -87,12 +88,12 @@ int apagarEquipe(struct campeonato *campeonato){
             for(int j = i; j<campeonato->quantidadeEquipes-1; j++){
                 campeonato->equipes[j] = campeonato->equipes[j+1];
             }
+            campeonato->quantidadeChaves = 0;
+            campeonato->quantidadeEquipes--;
             printf("Equipe %s apagada com sucesso\n", equipe);
             break;
         }
     }
-
-    campeonato->quantidadeEquipes--;
     return 0;
 }
 

@@ -6,7 +6,6 @@
 #include "jogos.h"
 #include "chaves.h"
 
-
 int verificaChaveamento(struct campeonato *campeonato, char time[50]){
     for(int i = 0; i < campeonato->quantidadeChaves; i++){
         for(int j = 0; j < 4; j++){
@@ -18,17 +17,18 @@ int verificaChaveamento(struct campeonato *campeonato, char time[50]){
     return 0;
 }
 
-void chaveamentoAleatorio(struct campeonato *campeonato){
+int chaveamentoAleatorio(struct campeonato *campeonato){
     defineJogos(campeonato);
     int aux;
     if(campeonato->quantidadeEquipes != 2 && campeonato->quantidadeEquipes != 4 && campeonato->quantidadeEquipes != 8 && campeonato->quantidadeEquipes != 16 && campeonato->quantidadeEquipes != 32){
         printf("Erro, a quantidade de equipes nao e valida\nPor favor, adicione ou remova equipes para a quantidade antender a:\n 2, 4, 8, 16 ou 32\n");
-        return;
+        return 1;
     }
     printf("Atencao!\nQualquer grupo previamente criado sera apagado e substituido\nDeseja continuar?\n1 - Sim\n2 - Nao\n");
     scanf("%d", &aux);
     if(aux != 1){
-        return;
+        campeonato->quantidadeChaves = 0;
+        return 1;
     }
     for(int i = 0; i < campeonato->quantidadeChaves; i++){
         for(int j = 0; j < 4; j++){
@@ -68,6 +68,7 @@ void chaveamentoAleatorio(struct campeonato *campeonato){
     if(campeonato->fase == 3){
         printf("Campeonato finalizado\n");
     }
+    return 0;
 }
 
 void chaveamentoManual(struct campeonato *campeonato){
@@ -81,6 +82,7 @@ void chaveamentoManual(struct campeonato *campeonato){
     printf("Atencao!\nQualquer grupo previamente criado sera apagado e substituido\nDeseja continuar?\n1 - Sim\n2 - Nao\n");
     scanf("%d", &aux);
     if(aux != 1){
+        campeonato->quantidadeChaves = 0;
         return;
     }
     for(int i = 0; i < campeonato->quantidadeChaves; i++){
