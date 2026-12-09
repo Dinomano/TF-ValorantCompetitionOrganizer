@@ -2,8 +2,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include "estruturas.h"
-#include "chaves.h"
 #include "equipes.h"
+#include "jogos.h"
+#include "chaves.h"
+
 
 int verificaChaveamento(struct campeonato *campeonato, char time[50]){
     for(int i = 0; i < campeonato->quantidadeChaves; i++){
@@ -17,6 +19,7 @@ int verificaChaveamento(struct campeonato *campeonato, char time[50]){
 }
 
 void chaveamentoAleatorio(struct campeonato *campeonato){
+    defineJogos(campeonato);
     int aux;
     if(campeonato->quantidadeEquipes != 2 && campeonato->quantidadeEquipes != 4 && campeonato->quantidadeEquipes != 8 && campeonato->quantidadeEquipes != 16 && campeonato->quantidadeEquipes != 32){
         printf("Erro, a quantidade de equipes nao e valida\nPor favor, adicione ou remova equipes para a quantidade antender a:\n 2, 4, 8, 16 ou 32\n");
@@ -45,12 +48,19 @@ void chaveamentoAleatorio(struct campeonato *campeonato){
         }
     }
     if(campeonato->fase == 2){
-        campeonato->quantidadeJogos = campeonato->totalJogos - campeonato->quantidadeChaves*6;
+        campeonato->quantidadeJogos = campeonato->totalJogos - campeonato->quantidadeChaves*6;//Em cada chave é realizada 6 jogos, portanto quantidade de chaves*6 = quantidade de jogos da fase de grupos
+        if(campeonato->quantidadeEquipes == 2){
+            campeonato->quantidadeJogos = 1;
+        }
         for(int i = 0; i < campeonato->quantidadeChaves; i++){
             for(int j = 0; j < 2; j++){
-                do{
-                    aux = rand() % (campeonato->quantidadeEquipes/2);     
-                }while(verificaChaveamento(campeonato, campeonato->equipes[aux].nome));
+                if(campeonato->quantidadeEquipes > 2){
+                    do{
+                        aux = rand() % (campeonato->quantidadeEquipes / 2);     
+                    }while(verificaChaveamento(campeonato, campeonato->equipes[aux].nome));
+                } else {
+                    aux = j;
+                }
                 campeonato->chaveamento[i].times[j] = campeonato->equipes[aux];
             }
         }
@@ -61,6 +71,7 @@ void chaveamentoAleatorio(struct campeonato *campeonato){
 }
 
 void chaveamentoManual(struct campeonato *campeonato){
+    defineJogos(campeonato);
     char time[50];
     if(campeonato->quantidadeEquipes != 2 && campeonato->quantidadeEquipes != 4 && campeonato->quantidadeEquipes != 8 && campeonato->quantidadeEquipes != 16 && campeonato->quantidadeEquipes != 32){
         printf("Erro, a quantidade de equipes nao e valida\nPor favor, adicione ou remova equipes para a quantidade antender a:\n 2, 4, 8, 16 ou 32\n");

@@ -99,11 +99,11 @@ int apagarEquipe(struct campeonato *campeonato){
 void editarEquipe(struct campeonato *campeonato){
      if(campeonato == NULL){
         printf("Erro, campeonato nao foi carregado\n");
-        return 1;
+        return;
     }
     if(campeonato->quantidadeEquipes == 0){
         printf("Erro, nao ha equipes cadastradas\n");
-        return 1;
+        return;
     }
     char equipe[50], novoNome[50], nomeAntigo[50];
     int opcao;
@@ -116,7 +116,7 @@ void editarEquipe(struct campeonato *campeonato){
             for(int j = 0; j < campeonato->equipes[i].quantidadeIntegrantes; j++){
                 printf("%d - %s\n", j+1, campeonato->equipes[i].integrantes[j]);
             }
-            printf("O que deseja editar?\n0 - nome da equipe\n(1 - 10) - Nome de integrante\n11 - quantidade de integrantes\n");
+            printf("O que deseja editar?\n0 - nome da equipe\n(1 - 7) - Nome de integrante\n8 - novo integrante\n9 - excluir integrante\n");
             scanf("%d", &opcao);
             switch (opcao){
             case 0:
@@ -130,18 +130,18 @@ void editarEquipe(struct campeonato *campeonato){
                     aux = verificaEquipe(campeonato, novoNome);
                     strcpy(nomeAntigo, campeonato->equipes[i].nome);
                     strcpy(campeonato->equipes[i].nome, novoNome);
-                    if(aux == 0 && strcmp(novoNome,campeonato->equipes[i].nome) != 0){
+                    if(aux == 0 && strcmp(novoNome, nomeAntigo) != 0){
                         printf("Erro, o nome inserido pertence a outra equipe\n");
                         strcpy(campeonato->equipes[i].nome, nomeAntigo);
                         do{
                             printf("Deseja tentar novamente?\n0 - sim\t1 - nao\n");
                             scanf("%d", &aux);
-                        }while(aux != 1 || aux != 0);
+                        }while(aux != 1 && aux != 0);
                     }
                 }while(aux == 0);
                 break;
-            case 11:
-                if(campeonato->equipes[i].quantidadeIntegrantes < 10){
+            case 8:
+                if(campeonato->equipes[i].quantidadeIntegrantes < 7){
                     campeonato->equipes[i].quantidadeIntegrantes++;
                     int indice = campeonato->equipes[i].quantidadeIntegrantes -1;
                     printf("insira o nome do novo jogador:\n");
@@ -151,13 +151,35 @@ void editarEquipe(struct campeonato *campeonato){
                     break;
                 }
                 break;
+            case 9:
+                aux = 0;
+                if(campeonato->equipes[i].quantidadeIntegrantes == 5){
+                    printf("Erro, a equipe nao pode conter menos de 5 membros.\n");
+                    break;
+                }
+                printf("Insira o nome do integrante a ser excluido:\n");
+                scanf(" %s", novoNome);
+                for(int j = 0; j < campeonato->equipes[i].quantidadeIntegrantes; j++){
+                    if(strcmp(novoNome, campeonato->equipes[i].integrantes[j]) == 0){
+                        for(int k = j; k < campeonato->equipes[i].quantidadeIntegrantes; k++){
+                            strcpy(campeonato->equipes[i].integrantes[k], campeonato->equipes[i].integrantes[k+1]);
+                        }
+                        campeonato->equipes[i].quantidadeIntegrantes--;
+                        aux = 1;
+                        break;
+                    }
+                }
+                if(aux = 0){
+                    printf("Erro, jogador nao encontrado.\n");
+                }
+                break;
             default:
-                if(opcao <= 10 && opcao >= 1){
+                if(opcao <= 7 && opcao >= 1){
                     if(opcao <= campeonato->equipes[i].quantidadeIntegrantes){
-                        printf("Insira o novo nomedo jogador:\n");
-                        scanf(campeonato->equipes[i].integrantes[opcao-1]);
+                        printf("Insira o novo nome do jogador:\n");
+                        scanf(" %s", campeonato->equipes[i].integrantes[opcao-1]);
                     }else{
-                        printf("Erro, o jogador que você inseiru não existe\n");
+                        printf("Erro, o jogador que você inseiru nao existe\n");
                         break;
                     }
                 }else{

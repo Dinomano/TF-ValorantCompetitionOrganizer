@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include "estruturas.h"
-#include "jogos.h"
 #include "chaves.h"
 #include "equipes.h"
+#include "jogos.h"
 
 void jogo(struct campeonato *campeonato, struct equipe time1, struct equipe time2){
     int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
@@ -112,14 +112,18 @@ int faseDeGrupos(struct campeonato *campeonato){
 
 int mataMata(struct campeonato *campeonato){
         struct equipe time1, time2;
-        struct chaves aux[8] = campeonato->chaveamento;
+        struct chaves aux[8];
+        memcpy(aux, campeonato->chaveamento, sizeof(aux));
         int jogosMataMata = (campeonato->totalJogos-3)/4;
-        int i = jogosMataMata-campeonato->quantidadeJogos;
+        int i = jogosMataMata - campeonato->quantidadeJogos;
+        if(campeonato->quantidadeEquipes == 2){
+            i = 0;
+        }
         do{ //oitavas
             time1 = aux[i].times[0];
             time2 = aux[i].times[1];
-            jogo(campeonato, time1, time2);
-            int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
+            jogo(campeonato, time1, time2); 
+            int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos - 1;
             int ganhador = campeonato->jogos[jogoAtual].resultado - 1;
             aux[i].times[0] = aux[i].times[ganhador];
             printf("Deseja continuar para o proximo jogo?\n1 - Sim\n2 - Nao\n");
@@ -130,12 +134,12 @@ int mataMata(struct campeonato *campeonato){
             }
             i++;
         }while(i < campeonato->quantidadeChaves && campeonato->quantidadeJogos > 0);
-        do{ //quartas
+        while(i < campeonato->quantidadeChaves*1.5 && campeonato->quantidadeJogos > 0){ //quartas
             int j = 0;
             time1 = aux[j].times[0];
             time2 = aux[j+1].times[1];
             jogo(campeonato, time1, time2);
-            int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
+            int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos - 1;
             int ganhador = campeonato->jogos[jogoAtual].resultado - 1;
             aux[j].times[0] = aux[j+ganhador].times[0];
             printf("Deseja continuar para o proximo jogo?\n1 - Sim\n2 - Nao\n");
@@ -146,13 +150,13 @@ int mataMata(struct campeonato *campeonato){
             }
             i++;
             j += 2;
-        }while(i < campeonato->quantidadeChaves*1.5 && campeonato->quantidadeJogos > 0);
-        do{ //semifinal
+        }
+        while(i < campeonato->quantidadeChaves*1.75 && campeonato->quantidadeJogos > 0){ //semifinal
             int j = 0;
             time1 = aux[j].times[0];
             time2 = aux[j+2].times[1];
             jogo(campeonato, time1, time2);
-            int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
+            int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos - 1;
             int ganhador = campeonato->jogos[jogoAtual].resultado - 1;
             aux[j].times[0] = aux[j+ganhador].times[0];
             printf("Deseja continuar para o proximo jogo?\n1 - Sim\n2 - Nao\n");
@@ -163,25 +167,31 @@ int mataMata(struct campeonato *campeonato){
             }
             i++;
             j += 4;
-        }while(i < campeonato->quantidadeChaves*1.75 && campeonato->quantidadeJogos > 0);
+        }
         if(i < campeonato->quantidadeChaves*1.875 && campeonato->quantidadeJogos > 0){ //final
             time1 = aux[0].times[0];
             time2 = aux[4].times[1];
             jogo(campeonato, time1, time2);
         }
     campeonato->fase = 3;
-    jogo(campeonato, campeonato->equipes[2], campeonato->equipes[3]);//para definir o 3° e o 4° lugar
+    if(campeonato->quantidadeEquipes >= 4 && campeonato->quantidadeJogos > 0){
+        jogo(campeonato, campeonato->equipes[2], campeonato->equipes[3]);//para definir o 3° e o 4° lugar
+    }
     return 0;
 }
 
 void mostrarJogos(struct campeonato *campeonato){
     int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
-    printf("Jogos da fase de grupos:\n");
-    for(int i = 0; i<jogoAtual; i++){
-        if(i = campeonato->quantidadeChaves*6){// 6*quantidade de chave = quantidade de jogos da fase de grupos
-            printf("Mata-mata:\n");
-        } 
-        printf("%d - %s vs %s", i+1, campeonato->jogos[i].time1, campeonato->jogos[i].time2);
+    if(campeonato->quantidadeEquipes > 2){
+        printf("Jogos da fase de grupos:\n");
+        for(int i = 0; i<jogoAtual; i++){
+            if(i = campeonato->quantidadeChaves*6){// 6*quantidade de chave = quantidade de jogos da fase de grupos
+                printf("Mata-mata:\n");
+            } 
+            printf("%d - %s vs %s", i+1, campeonato->jogos[i].time1, campeonato->jogos[i].time2);
+        }  
+    } else if(campeonato->quantidadeEquipes == 2){
+        printf("1 - %s vs %s", campeonato->jogos[0].time1, campeonato->jogos[0].time2);
     }
 }
 
@@ -190,6 +200,10 @@ void buscarJogo(struct campeonato *campeonato){
     printf("Insira o indice do jogo que deseja saber mais:\n");
     scanf("%d", &indice);
     struct jogo aux = campeonato->jogos[indice-1];
+    if(aux.time1[0] == '\0'){
+        printf("Erro, partida nao cadastrada.\n");
+        return;
+    }
     printf("%d - %s vs %s\nGanhador: ", indice, aux.time1, aux.time2);
     if(aux.resultado == 1){
         printf("%s\n", aux.time1);
@@ -203,13 +217,17 @@ void buscarJogo(struct campeonato *campeonato){
 void editarJogo(struct campeonato *campeonato){
     int jogoAtual = campeonato->totalJogos - campeonato->quantidadeJogos;
     int indice;
+    if(campeonato->quantidadeJogos == 0){
+        printf("Campeonato finalizado, nao e possivel editar.\n");
+        return;
+    }
     printf("Insira o indice do jogo que deseja editar:\n");
     scanf("%d", &indice);
-    if(campeonato->fase == 2 && indice < campeonato->quantidadeChaves*6+1){
+    if(campeonato->fase == 2 && indice <= campeonato->quantidadeChaves*6){
         printf("Nao e possivel editar um jogo da fase de grupos durante o mata-mata\n");
         return;
     }
-    if(indice > jogoAtual){
+    if(indice >= jogoAtual){
         printf("Esse nao e um indice valido\n");
         return;
     }
@@ -293,7 +311,6 @@ void simularCampeonato(struct campeonato *campeonato){
         if(aux != 1){
             return;
         }
-        defineJogos(campeonato);
         chaveamentoAleatorio(campeonato);
     }
     if(campeonato->fase == 1){
