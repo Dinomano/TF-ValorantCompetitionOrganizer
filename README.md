@@ -87,7 +87,7 @@ O progresso do campeonato é armazenado em arquivos binários com extensão `.bi
 As ferramentas de IA foram utilizadas para esclarecer dúvidas, revisar e corrigir códigos previamente formulados e auxiliar na digitação.
 
 - [ChatGPT](https://chatgpt.com/): usado principalmente para tirar dúvidas.
-- [Copilot](https://copilot.com/pt-br/), integrado ao Visual Studio Code: usado para auxiliar na correção do código e completar algumas linhas.
+- [Copilot](https://copilot.com/pt-br/), integrado ao Visual Studio Code: usado para auxiliar na correção do código e completar algumas linhas. O Copilot integrado ao Github também foi utilizado, com o intuito de escrever este README.md, logo antes de ser revisado pelo grupo.
 - [Gemini](https://gemini.google.com/app?hl=pt-BR): usado para encontrar algumas informações rapidamente.
 
 ## Referências
